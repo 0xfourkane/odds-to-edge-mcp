@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.oddstoedge/odds-to-edge",
+  "title": "Odds to Edge",
+  "description": "Fees, break-even, expected value, Kelly stakes and arbitrage for Polymarket and Kalshi markets",
+  "version": "1.0.0",
+  "websiteUrl": "https://oddstoedge.com/en/tools/mcp/",
+  "repository": { "url": "https://github.com/0xfourkane/odds-to-edge-mcp", "source": "github" },
+  "icons": [
+    { "src": "https://oddstoedge.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://oddstoedge.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://oddstoedge.com/mcp" }
+  ]
+}

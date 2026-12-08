@@ -1,0 +1,16 @@
+// Local development only (npm run dev). Live, the server runs inside the oddstoedge.com Worker.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "odds-to-edge-mcp",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // 60 requests per minute and IP (approximate, per Cloudflare location).
+  "ratelimits": [{ "name": "MCP_IP_LIMITER", "namespace_id": "1005", "simple": { "limit": 60, "period": 60 } }],
+  // Exact Monte Carlo limit: 10 calls per minute and IP.
+  "durable_objects": { "bindings": [{ "name": "MCP_MC_LIMITER", "class_name": "McpMcLimiter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["McpMcLimiter"] }],
+  // Monte Carlo runs in its own call to this Worker, so a CPU-limit abort becomes a readable error.
+  "services": [{ "binding": "MCP_SIM", "service": "odds-to-edge-mcp", "entrypoint": "McpSimulator" }],
+  "limits": { "cpu_ms": 1000 },
+  "observability": { "enabled": true },
+}

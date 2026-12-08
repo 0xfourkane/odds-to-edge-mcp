@@ -1,0 +1,61 @@
+{
+  "name": "odds-to-edge-mcp",
+  "version": "1.0.0",
+  "description": "MCP server with fee, odds, expected value, Kelly, arbitrage and Monte Carlo tools for Polymarket and Kalshi",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xfourkane/odds-to-edge-mcp.git"
+  },
+  "homepage": "https://oddstoedge.com/en/tools/mcp/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "polymarket",
+    "kalshi",
+    "prediction-markets",
+    "kelly",
+    "arbitrage"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./calc": {
+      "types": "./dist/calc/index.d.ts",
+      "default": "./dist/calc/index.js"
+    },
+    "./links": {
+      "types": "./dist/mcp/links.d.ts",
+      "default": "./dist/mcp/links.js"
+    },
+    "./cloudflare": {
+      "types": "./dist/cloudflare.d.ts",
+      "default": "./dist/cloudflare.js"
+    },
+    "./server.json": "./server.json"
+  },
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}
