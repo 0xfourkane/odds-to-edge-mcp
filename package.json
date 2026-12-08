@@ -1,9 +1,12 @@
 {
   "name": "odds-to-edge-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MCP server with fee, odds, expected value, Kelly, arbitrage and Monte Carlo tools for Polymarket and Kalshi",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "odds-to-edge-mcp": "dist/stdio.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/0xfourkane/odds-to-edge-mcp.git"

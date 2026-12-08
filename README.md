@@ -130,7 +130,51 @@ If an event has several markets, pass `market` (name or ticker); without it, the
 - 60 requests per minute per IP.
 - `monte_carlo`: at most 10 calls per minute per IP, and runs × trades at most 400,000 (more runs are cut, and the answer says so). The same inputs give the same result.
 
-## Run it locally
+## Run locally (stdio)
+
+The server also runs as a local process that talks MCP over stdin and stdout. Your app starts it with `npx`; you need Node.js 22 or later, nothing else is installed globally.
+
+```sh
+npx -y github:0xfourkane/odds-to-edge-mcp
+```
+
+### Claude Desktop
+
+Open **Settings**, then **Developer**, then **Edit Config**, and add the server to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "odds-to-edge": {
+      "command": "npx",
+      "args": ["-y", "github:0xfourkane/odds-to-edge-mcp"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop afterwards.
+
+### Cursor
+
+Add the server to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "odds-to-edge": {
+      "command": "npx",
+      "args": ["-y", "github:0xfourkane/odds-to-edge-mcp"]
+    }
+  }
+}
+```
+
+To pin a release, append the tag: `github:0xfourkane/odds-to-edge-mcp#v1.0.3`.
+
+The local server has the same eight tools. It reads market data straight from Polymarket and Kalshi and runs Monte Carlo in its own process, with the same limit of runs × trades at most 400,000 per call. There is no rate limit and no result cache. Answers go to stdout; log messages go to stderr.
+
+## Run it locally (HTTP)
 
 Requires Node.js 22 or later.
 
@@ -169,6 +213,7 @@ npm run compile  # compile to dist/ (named so npm does not try to build the pack
 | `src/mcp/handler.ts` | HTTP handler for `/mcp` with rate limits. |
 | `src/cloudflare.ts` | Cloudflare classes: `McpSimulator` (Monte Carlo in its own call) and `McpMcLimiter` (Durable Object). |
 | `src/worker.ts` | Standalone Worker for local development. |
+| `src/stdio.ts` | Local server over stdio (`odds-to-edge-mcp` command). |
 | `server.json` | Server description for MCP registries. |
 
 `dist/` is committed so the package installs straight from a Git tag without a build step.
@@ -176,7 +221,7 @@ npm run compile  # compile to dist/ (named so npm does not try to build the pack
 ## Using it as a package
 
 ```sh
-npm install github:0xfourkane/odds-to-edge-mcp#v1.0.2
+npm install github:0xfourkane/odds-to-edge-mcp#v1.0.3
 ```
 
 ```ts

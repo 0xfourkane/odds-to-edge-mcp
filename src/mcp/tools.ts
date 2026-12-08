@@ -424,7 +424,7 @@ const monteCarlo = defineTool({
     const sims = capSims(requested, i.trades);
     const params: McParams = { bankroll: i.bankroll, trades: i.trades, price: i.price / 100, estimate: i.estimate / 100, fees: feesFrom(feesValue), rule, stake: rule === 'kelly' ? 0 : stake, kelly, sims };
     const key = JSON.stringify(params);
-    let r = await getCached<McSummary>('monte-carlo', key);
+    let r = ctx.noCache ? undefined : await getCached<McSummary>('monte-carlo', key);
     const cached = r !== undefined;
     if (!r) {
       const seed = seedFrom(key);
@@ -440,7 +440,7 @@ const monteCarlo = defineTool({
       } else {
         r = mcSummary(params, seed);
       }
-      await putCached('monte-carlo', key, r);
+      if (!ctx.noCache) await putCached('monte-carlo', key, r);
     }
     const notes: string[] = [];
     if (sims < requested) {

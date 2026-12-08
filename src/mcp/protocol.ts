@@ -31,6 +31,8 @@ export type Input<P extends Params> = {
 /** What a tool receives from outside: Monte Carlo runs via the MCP_SIM binding, if present. */
 export interface ToolContext {
   simulator?: import('./simulation.ts').McSimulator;
+  /** Skip the result cache (stdio: every call computes). */
+  noCache?: boolean;
 }
 
 export interface Tool<P extends Params = Params> {
