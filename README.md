@@ -155,7 +155,7 @@ Other scripts:
 ```sh
 npm test         # unit tests (Vitest)
 npm run check    # type check
-npm run build    # compile to dist/
+npm run compile  # compile to dist/ (named so npm does not try to build the package on install from Git)
 ```
 
 ## Project layout
@@ -176,7 +176,7 @@ npm run build    # compile to dist/
 ## Using it as a package
 
 ```sh
-npm install github:0xfourkane/odds-to-edge-mcp#v1.0.0
+npm install github:0xfourkane/odds-to-edge-mcp#v1.0.1
 ```
 
 ```ts
