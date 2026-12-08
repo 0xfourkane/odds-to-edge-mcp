@@ -1,2 +1,2 @@
-/** Package and server version: the same in package.json, server.json and the Git tag (v1.0.1). */
-export const SERVER_VERSION = '1.0.1';
+/** Package and server version: the same in package.json, server.json and the Git tag (v1.0.2). */
+export const SERVER_VERSION = '1.0.2';

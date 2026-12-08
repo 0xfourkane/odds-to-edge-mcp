@@ -176,7 +176,7 @@ npm run compile  # compile to dist/ (named so npm does not try to build the pack
 ## Using it as a package
 
 ```sh
-npm install github:0xfourkane/odds-to-edge-mcp#v1.0.1
+npm install github:0xfourkane/odds-to-edge-mcp#v1.0.2
 ```
 
 ```ts

@@ -3,7 +3,7 @@
   "name": "com.oddstoedge/odds-to-edge",
   "title": "Odds to Edge",
   "description": "Fees, break-even, expected value, Kelly stakes and arbitrage for Polymarket and Kalshi markets",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://oddstoedge.com/en/tools/mcp/",
   "repository": { "url": "https://github.com/0xfourkane/odds-to-edge-mcp", "source": "github" },
   "icons": [
