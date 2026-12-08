@@ -1,5 +1,7 @@
 # Odds to Edge MCP server
 
+[![Odds to Edge MCP server on Glama](https://glama.ai/mcp/servers/0xfourkane/odds-to-edge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/0xfourkane/odds-to-edge-mcp)
+
 An [MCP](https://modelcontextprotocol.io) server that does the trading math for **Polymarket** and **Kalshi**: fees, break-even, expected value, Kelly stakes, arbitrage and Monte Carlo simulations. Give it a market link and your own estimate, and it reads the live order book and works out what the trade costs and whether it is worth it.
 
 It is free, needs no account and no API key, and only reads public market data.
@@ -49,6 +51,10 @@ claude mcp add --transport http odds-to-edge https://oddstoedge.com/mcp
 ```
 
 Other apps that support remote MCP servers connect with the same URL.
+
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/0xfourkane/odds-to-edge-mcp). There you can browse the tools and try the server online in the MCP Inspector, without installing anything.
 
 ## Tools
 
