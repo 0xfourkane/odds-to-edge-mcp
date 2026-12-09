@@ -87,7 +87,7 @@ function cents(x) {
 const analyzeMarket = defineTool({
     name: 'analyze_market',
     title: 'Analyze a Polymarket or Kalshi market',
-    description: 'Reads the live order book of a Polymarket or Kalshi Yes/No market from its link and works out, for the side you buy: bid and ask, fee category and rate, fee, total cost, break-even chance, expected profit and edge at your estimate, and the Kelly stake (full, half, quarter). Prices are the best ask for taker orders and the best bid for maker orders. Returns a link to the expected value calculator with these inputs.',
+    description: 'Reads the live order book of a Polymarket or Kalshi Yes/No market from its link and works out, for the side you buy: bid and ask, fee category and rate, fee, total cost, break-even chance, expected profit and edge at your estimate, and the Kelly stake (full, half, quarter). Prices are the best ask for taker orders and the best bid for maker orders. Returns a link to the expected value calculator with these inputs. Use this when you have a market link: it fetches the live price itself. Without a link, use fee_calculator, expected_value or kelly_stake with a price you pass.',
     params: {
         url: { type: 'string', maxLength: 500, description: 'Link to the market or its event, e.g. https://polymarket.com/event/<event>/<market> or https://kalshi.com/markets/<series>/<name>/<ticker>.' },
         market: { type: 'string', maxLength: 200, optional: true, description: 'If the link is an event with several markets: name or ticker of the market, e.g. «No change» or KXFEDDECISION-27JAN-H0. Needed for most Kalshi events, whose markets have no link of their own.' },
@@ -157,7 +157,7 @@ const analyzeMarket = defineTool({
 const findArbitrage = defineTool({
     name: 'find_arbitrage',
     title: 'Find an arbitrage between Polymarket and Kalshi',
-    description: 'Reads the live order books of the same event on Polymarket and Kalshi and checks both combinations (Yes on Polymarket + No on Kalshi, and Yes on Kalshi + No on Polymarket). Returns the better one with the cost of one pair including both fees, the profit per pair, and how many pairs fit the budget within the shares offered at the best price. Both markets must resolve under the same rules, or the pair can lose on both sides.',
+    description: 'Reads the live order books of the same event on Polymarket and Kalshi and checks both combinations (Yes on Polymarket + No on Kalshi, and Yes on Kalshi + No on Polymarket). Returns the better one with the cost of one pair including both fees, the profit per pair, and how many pairs fit the budget within the shares offered at the best price. Both markets must resolve under the same rules, or the pair can lose on both sides. Use this only to compare one event across both platforms; for a single market use analyze_market.',
     params: {
         polymarket_url: { type: 'string', maxLength: 500, description: 'Link to the Polymarket market.' },
         polymarket_market: { type: 'string', maxLength: 200, optional: true, description: 'If the Polymarket link is an event with several markets: name of the market.' },
@@ -233,7 +233,7 @@ const findArbitrage = defineTool({
 const feeRates = defineTool({
     name: 'fee_rates',
     title: 'Fee rates of Polymarket and Kalshi',
-    description: 'All taker and maker fee rates of Polymarket (by category) and Kalshi, with the source page and when they were last checked. The fee is shares × rate × price × (1 − price).',
+    description: 'All taker and maker fee rates of Polymarket (by category) and Kalshi, with the source page and when they were last checked. The fee is shares × rate × price × (1 − price). Use this to look up rates; to price a trade, use fee_calculator or analyze_market.',
     params: {
         platform: { type: 'string', enum: ['polymarket', 'kalshi'], optional: true, description: 'Only this platform. Default both.' },
     },
@@ -266,7 +266,7 @@ const feeRates = defineTool({
 const feeCalculator = defineTool({
     name: 'fee_calculator',
     title: 'Fee calculator',
-    description: 'Fee, total cost and break-even chance of a trade on Polymarket or Kalshi for a price and a size, plus profit if your side wins and loss if it loses. Same calculation as the fee calculator on oddstoedge.com.',
+    description: 'Fee, total cost and break-even chance of a trade on Polymarket or Kalshi for a price and a size, plus profit if your side wins and loss if it loses. Same calculation as the fee calculator on oddstoedge.com. Use this when you pass the price yourself and need cost, not edge; for a market link use analyze_market, for profit at your own estimate use expected_value.',
     params: {
         platform: common.platform,
         category: common.category,
@@ -290,7 +290,7 @@ const feeCalculator = defineTool({
 const oddsConverter = defineTool({
     name: 'odds_converter',
     title: 'Odds converter',
-    description: 'Converts a prediction market price, a probability, decimal, American or fractional odds into all the other formats, with the payout and profit of a $100 stake.',
+    description: 'Converts a prediction market price, a probability, decimal, American or fractional odds into all the other formats, with the payout and profit of a $100 stake. No fees and no market data: use it only to translate formats.',
     params: {
         from: { type: 'string', enum: ['price', 'probability', 'decimal', 'american', 'fractional'], description: 'Format of value: price (cents), probability (percent), decimal (e.g. 2.5), american (e.g. +150 or -200) or fractional (e.g. 3/2).' },
         value: { type: 'string', maxLength: 30, description: 'The value to convert, e.g. 62, 2.5, +150 or 3/2.' },
@@ -317,7 +317,7 @@ const oddsConverter = defineTool({
 const expectedValue = defineTool({
     name: 'expected_value',
     title: 'Expected value calculator',
-    description: 'Expected profit, edge and expected return of a trade at your own estimate, after fees. Same calculation as the expected value calculator on oddstoedge.com.',
+    description: 'Expected profit, edge and expected return of a trade at your own estimate, after fees. Same calculation as the expected value calculator on oddstoedge.com. Use this when you pass the price yourself and want to know if the trade is worth it; for a market link use analyze_market, for how much to stake use kelly_stake.',
     params: {
         platform: common.platform,
         category: common.category,
@@ -345,7 +345,7 @@ const expectedValue = defineTool({
 const kellyStake = defineTool({
     name: 'kelly_stake',
     title: 'Kelly calculator',
-    description: 'Stake for your bankroll and estimate by the Kelly formula, with the fee added to the price: full, half, quarter and tenth Kelly in percent and dollars, and whole shares for the chosen fraction. Same calculation as the Kelly calculator on oddstoedge.com.',
+    description: 'Stake for your bankroll and estimate by the Kelly formula, with the fee added to the price: full, half, quarter and tenth Kelly in percent and dollars, and whole shares for the chosen fraction. Same calculation as the Kelly calculator on oddstoedge.com. Use this when you pass the price yourself and want a stake size; for a market link use analyze_market, for how a stake rule plays out over many trades use monte_carlo.',
     params: {
         bankroll: { type: 'number', min: 0, exclusiveMin: true, description: 'Your bankroll in dollars.' },
         platform: common.platform,

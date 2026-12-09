@@ -176,7 +176,7 @@ Add the server to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 }
 ```
 
-To pin a release, append the tag: `github:0xfourkane/odds-to-edge-mcp#v1.0.3`.
+To pin a release, append the tag: `github:0xfourkane/odds-to-edge-mcp#v1.0.4`.
 
 The local server has the same eight tools. It reads market data straight from Polymarket and Kalshi and runs Monte Carlo in its own process, with the same limit of runs × trades at most 400,000 per call. There is no rate limit and no result cache. Answers go to stdout; log messages go to stderr.
 
@@ -227,7 +227,7 @@ npm run compile  # compile to dist/ (named so npm does not try to build the pack
 ## Using it as a package
 
 ```sh
-npm install github:0xfourkane/odds-to-edge-mcp#v1.0.3
+npm install github:0xfourkane/odds-to-edge-mcp#v1.0.4
 ```
 
 ```ts
